@@ -25,7 +25,7 @@ Tham khảo bảng pricing chi tiết tại `cost-reference-card.md` mục **3. 
 **Tên config** (gợi mở: "Budget Bot", "Bare Minimum", "Lean Mode", "Night Mode" — đặt tên có cá tính):
 
 ```text
-(điền tên vào đây)
+Budget Bot
 ```
 
 ### 3 Knobs
@@ -33,14 +33,14 @@ Tham khảo bảng pricing chi tiết tại `cost-reference-card.md` mục **3. 
 **① Model tier**:
 
 ```text
-Response model: __________________ → giá $_____ / $_____  per 1M tokens (input/output)
-Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (hoặc keyword = $0)
+Response model: Gemini 2.5 Flash-Lite → giá $0.10 / $0.40 per 1M tokens (input/output)
+Classifier model: Keyword-based (rule-based) → $0 (không dùng LLM)
 ```
 
 **② Web search**:
 
 ```text
-□ OFF
+☑ OFF — chỉ dùng RAG, không web search
 □ ON selective — bật cho intent: __________________
 □ ON broad
 ```
@@ -48,7 +48,7 @@ Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (ho
 **③ History management**:
 
 ```text
-□ Last 3
+☑ Last 3
 □ Last 5
 □ Full
 □ Summarize every ___ turns
@@ -63,14 +63,17 @@ Trước khi viết, tự hỏi:
 - Khách hàng nào sẽ hài lòng nhất với config này? Khách nào sẽ thất vọng?
 
 ```text
-(điền 2–3 câu lý do vào đây)
+Budget Bot phù hợp cho giai đoạn pilot — khi chưa biết actual volume và cần kiểm chứng
+demand trước khi đầu tư. Mùa thấp điểm (300 conv/ngày) không cần chất lượng cao vì khách
+chủ yếu hỏi FAQ cơ bản (giờ mở cửa, địa chỉ, thời tiết tổng quan). Chi phí cực thấp cho
+phép công ty chạy thử 3–6 tháng không đau đớn về ngân sách.
 ```
 
 ### Rủi ro lớn nhất của config này
 
 ```text
-(điền 1 câu rủi ro — ví dụ: "Visa info có thể outdated nếu web OFF",
- "Khách quên context khi history Last 3", "Cost spike nếu volume tăng đột biến")
+Visa info có thể outdated (web OFF) — nếu chính sách thay đổi mà RAG chưa cập nhật,
+chatbot trả lời sai → khách bị từ chối nhập cảnh → review xấu và tổn thất uy tín nghiêm trọng.
 ```
 
 ---
@@ -80,7 +83,7 @@ Trước khi viết, tự hỏi:
 **Tên config**:
 
 ```text
-(điền tên vào đây)
+Premium Concierge
 ```
 
 ### 3 Knobs
@@ -88,15 +91,15 @@ Trước khi viết, tự hỏi:
 **① Model tier**:
 
 ```text
-Response model: __________________ → giá $_____ / $_____  per 1M tokens
-Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (hoặc keyword)
+Response model: Claude Sonnet 4.6 → giá $3.00 / $15.00 per 1M tokens (input/output)
+Classifier model: Keyword-based (rule-based) → $0
 ```
 
 **② Web search**:
 
 ```text
 □ OFF
-□ ON selective — bật cho intent: __________________
+☑ ON selective — bật cho intent: Visa/Policy + Weather/Event
 □ ON broad
 ```
 
@@ -105,20 +108,24 @@ Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (ho
 ```text
 □ Last 3
 □ Last 5
-□ Full
+☑ Full
 □ Summarize every ___ turns
 ```
 
 ### Lý do nhóm chọn config này
 
 ```text
-(điền 2–3 câu lý do vào đây)
+Premium Concierge nhắm đến trải nghiệm tốt nhất có thể — khách VIP hoặc mùa cao điểm khi
+1 cuộc trò chuyện thành công có thể convert thành booking $500–$2,000. Sonnet 4.6 trả lời
+rất tự nhiên, hiểu ngữ cảnh tốt (nhớ tourist đã nói "tôi đi 2 người, budget $2,000" ở turn 1
+→ gợi ý phù hợp ở turn 7). Full history tránh mọi tình huống chatbot "quên" thông tin quan trọng.
 ```
 
 ### Rủi ro lớn nhất của config này
 
 ```text
-(điền 1 câu rủi ro)
+Monthly cost Scenario B (~$2,115) cao — nếu conversion rate từ chatbot sang booking không
+đủ tốt, ROI âm. Cần track carefully: cost per booking vs. revenue per booking.
 ```
 
 ---
@@ -128,7 +135,7 @@ Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (ho
 **Tên config**:
 
 ```text
-(điền tên vào đây)
+Smart Mix
 ```
 
 ### 3 Knobs
@@ -136,15 +143,15 @@ Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (ho
 **① Model tier**:
 
 ```text
-Response model: __________________ → giá $_____ / $_____  per 1M tokens
-Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (hoặc keyword)
+Response model: Claude Haiku 4.5 → giá $1.00 / $5.00 per 1M tokens (input/output)
+Classifier model: Keyword-based (rule-based) → $0
 ```
 
 **② Web search**:
 
 ```text
 □ OFF
-□ ON selective — bật cho intent: __________________
+☑ ON selective — bật cho intent: Visa/Policy + Weather/Event
 □ ON broad
 ```
 
@@ -152,7 +159,7 @@ Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (ho
 
 ```text
 □ Last 3
-□ Last 5
+☑ Last 5
 □ Full
 □ Summarize every ___ turns
 ```
@@ -160,13 +167,18 @@ Classifier model: __________________ → giá $_____ / $_____  per 1M tokens (ho
 ### Lý do nhóm chọn config này
 
 ```text
-(điền 2–3 câu lý do vào đây)
+Smart Mix là điểm ngọt nhất — Haiku 4.5 đủ thông minh cho travel FAQ (benchmark tốt hơn
+GPT-4o-mini ở reasoning) nhưng rẻ hơn Sonnet 3×. Web search bật cho Visa và Weather đảm bảo
+thông tin chính xác ở 2 intent quan trọng nhất. Last 5 history giữ đủ context cho 90% trường
+hợp (4–5 lượt phổ biến) mà không đẩy token count lên quá cao ở Scenario B.
 ```
 
 ### Rủi ro lớn nhất của config này
 
 ```text
-(điền 1 câu rủi ro)
+Haiku 4.5 có thể fail với câu hỏi phức tạp như "thiết kế lộ trình 10 ngày tối ưu chi phí
+cho nhóm 4 người có 2 trẻ em" — cần fallback mechanism hoặc monitoring để detect khi nào
+cần escalate lên model mạnh hơn.
 ```
 
 ---
@@ -178,30 +190,33 @@ Nhóm có thể thiết kế thêm config thứ 4 để có thêm điểm so sá
 **Tên config**:
 
 ```text
-(điền tên vào đây)
+Thrifty Expert
 ```
 
 ### 3 Knobs
 
 ```text
-Model: ___    Web: ___    History: ___
+Model: Mix — Gemini 2.5 Flash-Lite cho Guide/Weather, Claude Haiku 4.5 cho Visa
+Web: ON selective (Visa + Weather)
+History: Last 3
 ```
 
 ### Lý do
 
 ```text
-(điền 1–2 câu)
+Dùng đúng model cho đúng intent: Visa cần Haiku để hiểu policy phức tạp + web search.
+Guide và Weather đủ với Flash-Lite rẻ. Tiết kiệm ~40% so với Smart Mix thuần Haiku.
 ```
 
 ---
 
 ## Bảng kiểm trước khi tính cost
 
-- [ ] ≥3 configs đã đặt tên (không chỉ "Config 1/2/3")
-- [ ] Mỗi config đã chốt rõ 3 knobs (không còn ô trống)
-- [ ] Mỗi config có ≥2 câu lý do
-- [ ] 3 configs đủ khác biệt — không phải chỉ đổi mỗi 1 knob nhỏ
-- [ ] Nhóm đồng thuận đây là 3 configs đáng so sánh
+- [x] ≥3 configs đã đặt tên (không chỉ "Config 1/2/3")
+- [x] Mỗi config đã chốt rõ 3 knobs (không còn ô trống)
+- [x] Mỗi config có ≥2 câu lý do
+- [x] 3 configs đủ khác biệt — không phải chỉ đổi mỗi 1 knob nhỏ
+- [x] Nhóm đồng thuận đây là 3 configs đáng so sánh
 
 **Nếu 3 configs quá giống nhau** (chỉ đổi model, knobs khác giống hệt) → quay lại tweak. Mục đích là thấy tradeoff — configs giống nhau quá → không thấy tradeoff.
 

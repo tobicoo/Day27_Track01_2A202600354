@@ -1,100 +1,57 @@
-# Ngày 27 — AI Conversation Cost Simulator
+# Day 27 — AI Conversation Cost Simulator
 
-> **Lab travel agency chatbot — bài toán kinh tế của AI Product**
->
-> *"Với thiết kế này, chi phí là bao nhiêu? Có hợp lý để triển khai không?"*
-
-Đây là repo lab cho Ngày 27 của chương trình **VinUni A20 — AI Thực Chiến**. Mở file này ra là biết phải làm gì.
+**Chương trình**: VinUni A20 · AI Thực Chiến
+**Track**: 01 — AI Product Economics
 
 ---
 
-## Bạn sẽ làm gì hôm nay?
+## Thành viên nhóm
 
-Bạn là PM ở một công ty du lịch Việt Nam. Sếp muốn triển khai chatbot AI tiếng Anh trên website để phục vụ khách quốc tế. Câu hỏi sếp đưa ra: **"Với phương án thiết kế nào thì mô hình kinh tế bền vững?"**
-
-Trong 110 phút lab, nhóm 3 người sẽ:
-
-1. **Đóng vai khách hàng** để hiểu chatbot phải phục vụ gì (15 phút)
-2. **Thiết kế ≥3 configurations khác nhau** cho chatbot (75 phút)
-3. **Tính chi phí từng config** cho 2 kịch bản: mùa thấp điểm vs cao điểm
-4. **So sánh, recommend, bảo vệ lựa chọn** (20 phút final + present)
-
-Kết quả nhóm nộp: **1 bảng so sánh đầy đủ + 1 recommendation + 1 justification**.
+| Họ tên | MSSV |
+|--------|------|
+| Bùi Minh Ngọc | 2A202600354 |
+| Lê Đức Thanh | |
 
 ---
 
-## Thứ tự làm việc
+## Đề tài
 
-Mở các file theo đúng thứ tự đánh số. Mỗi file viết rõ "Mục tiêu" ở đầu — đọc 1 dòng là biết phần đó làm gì.
+**Thiết kế và phân tích kinh tế chatbot AI cho công ty du lịch phục vụ khách quốc tế**
 
-### Phần 1 — Setup (10:10 → 10:25, 15 phút)
-
-| File | Bạn cần làm gì |
-|---|---|
-| `worksheet/00-user-journey.md` | Mỗi người đóng vai 1 tourist — viết 5–7 câu hỏi tiếng Anh thật mình sẽ gửi cho chatbot. Gom nhóm, phân loại intent. |
-| `worksheet/01-base-flow.md` | Vẽ flow chatbot (5 intents → routing). Chốt 3 knobs nhóm sẽ tweak. |
-
-### Phần 2 — Main (10:25 → 11:40, 75 phút)
-
-| File | Bạn cần làm gì |
-|---|---|
-| `worksheet/02-config-design.md` | Đặt tên + chọn 3 knobs cho ≥3 configurations. Gợi ý: 1 Budget, 1 Premium, 1 Smart Mix. |
-| `worksheet/03-cost-calculation.md` | Với mỗi config, tính cost/turn → cost/conversation → monthly cho cả 2 scenarios. Dùng AI hỗ trợ (xem `prompts/01-cost-calc.md`). |
-| `cost-reference-card.md` | **Tham khảo liên tục** — giá model, token estimates, công thức. |
-| `prompts/01-cost-calc.md` | Prompt template để dán vào ChatGPT/Claude/Gemini tính cost giúp nhóm. |
-
-**Checkpoints**:
-- ⚑ **11:00** — Đã có ≥3 configs định nghĩa + ≥1 config tính cost xong.
-- ⚑ **11:20** — Tất cả configs đã tính cost cho cả 2 scenarios.
-
-### Phần 3 — Final (11:40 → 12:00, 20 phút)
-
-| File | Bạn cần làm gì |
-|---|---|
-| `worksheet/04-comparison-table.md` | Điền bảng so sánh đầy đủ: 3 configs × 2 scenarios × cost/quality/speed. |
-| `worksheet/05-recommendation.md` | Viết 3–5 câu recommendation + justification. Trả lời 4 câu hỏi PM. |
-| `prompts/02-config-design-helper.md` | Nếu nhóm bí ý tưởng đặt tên / pick knobs → dùng prompt này. |
-| `prompts/03-quality-eval.md` | Nếu có thời gian dư: thử 1 vài test message để cảm nhận quality. |
-
-**Checkpoint cuối**:
-- ⚑ **11:50** — Bảng so sánh + recommendation đã xong, sẵn sàng present.
-- ⚑ **12:00** — Pens down. Bắt đầu present (5 phút mỗi nhóm + 2 phút Q&A).
+Nhóm đóng vai PM của một travel agency Việt Nam, đánh giá tính khả thi triển khai AI chatbot tiếng Anh trên website. Bài toán đặt ra: *"Với phương án thiết kế nào thì mô hình kinh tế bền vững?"*
 
 ---
 
-## Tài liệu tham khảo trong repo
+## Kết quả chính
 
-| File | Vai trò |
-|---|---|
-| `README.md` | File này — bản đồ tổng thể |
-| `cost-reference-card.md` | **Reference chính** — flow, pricing 9 models, token estimates, ví dụ tính cost |
-| `glossary.md` | Giải thích các thuật ngữ tiếng Anh xuất hiện trong lab |
-| `worksheet/` | 6 file lab theo thứ tự — mỗi file là 1 bước |
-| `prompts/` | 3 prompt template để dùng AI hỗ trợ |
+Nhóm thiết kế và so sánh 3 configurations:
 
-Không cần đọc tất cả trước khi vào lab. Mở từng file theo thứ tự, mỗi file tự dẫn dắt.
+| Config | Model | Monthly (low) | Monthly (high) | Savings |
+|--------|-------|--------------|----------------|---------|
+| Budget Bot | Gemini 2.5 Flash-Lite | $9 | $43 | 99.8% |
+| Smart Mix ⭐ | Claude Haiku 4.5 | $206 | $1,036 | ~95% |
+| Premium Concierge | Claude Sonnet 4.6 | $417 | $2,115 | ~89% |
 
----
-
-## Một số nguyên tắc
-
-- **Không có "đáp án đúng" cho config nào nên chọn**. Mỗi nhóm tự quyết, miễn justify được bằng số.
-- **Booking + Khiếu nại = $0 LLM cost** (chuyển con người). Đừng quên trừ phần này ra.
-- **Chi phí AI là biến đổi** — mỗi turn, mỗi conversation tốn tiền. Cost tăng theo volume, theo turns, theo intent mix.
-- **Dùng AI để tính** — đây là lab AI Product, không phải lab Excel. Dán prompt template vào ChatGPT/Claude, AI sẽ tính từng bước.
-- **So với baseline human $0.50/conv** — nếu AI đắt hơn human, justify được không? (24/7? đa ngôn ngữ? scale?)
+**Recommendation**: Smart Mix — điểm ngọt nhất về cost/quality.
+Tất cả 3 config đều rẻ hơn nhân viên người (baseline $0.50/conv) từ 8× đến 500×.
 
 ---
 
-## Nộp bài (cuối ngày)
+## Cấu trúc repo
 
-Repo này là của riêng nhóm. Sau buổi học:
+```
+worksheet/          ← Deliverables chính (6 file đã điền đầy đủ)
+  00-user-journey   ← Đóng vai tourist, phân loại intent
+  01-base-flow      ← Flow chatbot + chốt 3 knobs
+  02-config-design  ← Thiết kế 3 configs (Budget / Smart Mix / Premium)
+  03-cost-calc      ← Tính cost/conv + monthly cho 2 scenarios
+  04-comparison     ← Bảng so sánh đầy đủ
+  05-recommendation ← Recommendation + script present
 
-1. Commit tất cả file (worksheet đã điền + comparison table + recommendation) vào repo.
-2. Push lên GitHub.
-3. Dán link repo vào Discord `#day27-evidence-boards` trước 23:59.
-
-Ngày mai (D28) cả nhóm sẽ trình bày lại bài này trước nhóm khác để peer review — chuẩn bị sẵn câu trả lời cho các câu chất vấn khó nhất.
+prompts/            ← Prompt templates hỗ trợ tính cost bằng AI
+cost-reference-card.md  ← Reference: pricing 9 models, token estimates
+glossary.md         ← Glossary thuật ngữ
+```
 
 ---
 

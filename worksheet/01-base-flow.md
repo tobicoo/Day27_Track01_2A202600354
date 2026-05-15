@@ -25,15 +25,43 @@ Nếu chưa hiểu → quay lại đọc lại 1 lần nữa. Đừng đi tiếp
 Vẽ flow ra giấy hoặc trên bảng (1 thành viên vẽ, cả nhóm góp ý). Có thể dùng ASCII đơn giản:
 
 ```text
-(vẽ flow của nhóm vào đây — hoặc dán link ảnh chụp bảng)
+Tourist gửi message (tiếng Anh)
+         │
+         ▼
+[INTENT CLASSIFIER] ← keyword rules / LLM call
+         │
+    ┌────┼────┬──────────┬─────────────┐
+    ▼    ▼    ▼          ▼             ▼
+  Visa Guide Weather  Booking     Complaint
+    │    │      │        │              │
+    ▼    ▼      ▼        ▼              ▼
+  RAG  RAG   WEB      HANDOFF      ESCALATE
+  (+web?)  SEARCH    → Sales       → Manager
+    │    │      │      ($0 LLM)     ($0 LLM)
+    └────┴──────┘
+         │
+         ▼
+[CONTEXT ASSEMBLY]
+  System Prompt (500 tok)
++ Conversation History (N turns × 260 tok)
++ RAG chunks top-5 (1,250 tok)
++ Web results (800 tok, nếu bật)
++ User message (80 tok)
+         │
+         ▼
+[RESPONSE GENERATION — LLM]
+  Model tạo câu trả lời (output ~180 tok)
+         │
+         ▼
+Tourist nhận câu trả lời
 ```
 
 Khi vẽ, đảm bảo flow có 4 điểm:
 
-1. **Intent classification** — phân loại ý định
-2. **Route theo intent** — 5 nhánh đi đâu (RAG / Web search / Handoff / Escalate)
-3. **Context assembly** — ráp system prompt + history + RAG + web (nếu bật) + user msg
-4. **Response generation** — model tạo câu trả lời
+1. **Intent classification** — phân loại ý định ✓
+2. **Route theo intent** — 5 nhánh đi đâu (RAG / Web search / Handoff / Escalate) ✓
+3. **Context assembly** — ráp system prompt + history + RAG + web (nếu bật) + user msg ✓
+4. **Response generation** — model tạo câu trả lời ✓
 
 Nếu nhóm vẽ thiếu 1 trong 4 bước → bổ sung trước khi đi tiếp.
 
@@ -70,7 +98,9 @@ Options:
 - Có nên dùng cheap cho phân loại + strong cho trả lời không?
 
 ```text
-(viết suy nghĩ của nhóm vào đây — chưa cần chốt option, chỉ cần thấy hướng)
+Nhóm nhận thấy: tourist hỏi mix — câu đơn giản (thời tiết, cách đi lại) lẫn câu phức tạp
+(itinerary 10 ngày, visa policy). Cheap model đủ cho FAQ đơn giản, nhưng itinerary
+và visa cần model hiểu ngữ cảnh tốt hơn. → Hướng: thử cả cheap, mid, và mix.
 ```
 
 ### Knob 2 — Web search
@@ -89,10 +119,13 @@ Options:
 
 - Visa policy đổi mỗi tháng — RAG có đủ không?
 - Weather là thông tin real-time tự nhiên — không có lựa chọn khác đúng không?
-- Web search tốn $0.005/call + 800 tokens — bật bừa có lợi không?
+- Web search tốn $0.008/call + 800 tokens — bật bừa có lợi không?
 
 ```text
-(viết suy nghĩ của nhóm vào đây)
+Kết luận: Visa cần web search vì policy thay đổi thường xuyên (Việt Nam đã điều chỉnh
+visa exemption nhiều lần 2023–2025). Weather bắt buộc phải web. Guide/Destination
+RAG đủ vì thông tin ít thay đổi. → ON selective (Visa + Weather) là hợp lý nhất.
+Budget config có thể tắt hẳn để test cost.
 ```
 
 ### Knob 3 — History management
@@ -115,7 +148,10 @@ Options:
 - Scenario B trung bình 7 lượt → mỗi turn thêm 260 tokens — tổng thêm bao nhiêu?
 
 ```text
-(viết suy nghĩ của nhóm vào đây)
+Scenario A (4 turns): Last 3 vs Full = chênh 0 tokens ở turn 1–3, chỉ +260 ở turn 4.
+Scenario B (7 turns): Full tốn 6×260=1,560 tokens extra ở turn 7 so với Last 3 (3×260=780).
+Chênh 780 tokens/turn cuối — với Sonnet $3/1M = thêm ~$0.002/conv không đáng kể.
+→ Last 3: dùng cho Budget (tối ưu cost). Last 5: cân bằng. Full: Premium (tránh mất context).
 ```
 
 ---
@@ -127,34 +163,35 @@ Chưa cần quyết định cuối cùng. Chỉ cần phác thảo: nhóm dự �
 **Combo 1 (định hướng cheap)**:
 
 ```text
-Model: ___    Web: ___    History: ___    (đặt tên dự kiến: ___)
+Model: Gemini 2.5 Flash-Lite    Web: OFF    History: Last 3    (đặt tên dự kiến: Budget Bot)
 ```
 
 **Combo 2 (định hướng premium)**:
 
 ```text
-Model: ___    Web: ___    History: ___    (đặt tên dự kiến: ___)
+Model: Claude Sonnet 4.6    Web: ON selective (Visa+Weather)    History: Full    (Premium Concierge)
 ```
 
 **Combo 3 (định hướng balanced / smart mix)**:
 
 ```text
-Model: ___    Web: ___    History: ___    (đặt tên dự kiến: ___)
+Model: Claude Haiku 4.5    Web: ON selective (Visa+Weather)    History: Last 5    (Smart Mix)
 ```
 
 **Combo 4** (optional — nếu nhóm có ý tưởng khác):
 
 ```text
-Model: ___    Web: ___    History: ___    (đặt tên dự kiến: ___)
+Model: Mix (Flash-Lite cho Guide/Weather, Haiku cho Visa)    Web: ON selective    History: Last 3
+(đặt tên dự kiến: Thrifty Expert)
 ```
 
 ---
 
 ## Bảng kiểm trước khi sang file tiếp theo
 
-- [ ] Đã vẽ flow base có đủ 4 bước (Intent → Route → Context → Response)
-- [ ] Hiểu Booking + Khiếu nại = $0 LLM cost (chuyển con người)
-- [ ] Đã phác thảo ≥3 combo khác nhau (chưa cần chi tiết)
-- [ ] Nhóm đồng thuận về hướng đi mỗi combo
+- [x] Đã vẽ flow base có đủ 4 bước (Intent → Route → Context → Response)
+- [x] Hiểu Booking + Khiếu nại = $0 LLM cost (chuyển con người)
+- [x] Đã phác thảo ≥3 combo khác nhau (chưa cần chi tiết)
+- [x] Nhóm đồng thuận về hướng đi mỗi combo
 
 Xong → 10:25 chuyển sang **Main phase**. Mở `02-config-design.md`.
